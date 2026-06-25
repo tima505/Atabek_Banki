@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="headTitle">Banki Atabek — Натуральные заготовки</title>
+    <meta name="description" content="Банки Атабек — домашние варенья, соленья и компоты из натуральных продуктов. 10+ лет традиций. Шымкент.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #FDFAF5;
+            --bg-alt: #F5F0E8;
+            --text: #1E3A0F;
+            --text-light: #5A7A48;
+            --accent: #C9870A;
+            --accent-hover: #A86F06;
+            --accent-glow: rgba(201, 135, 10, 0.15);
+            --card-bg: #FFFFFF;
+            --border: rgba(30, 58, 15, 0.08);
+            --nav-bg: rgba(253, 250, 245, 0.92);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.08);
+            --radius: 1.25rem;
+            --green-deep: #2D5016;
+            --green-mid: #3D6B22;
+        }
+        [data-theme="dark"] {
+            --bg: #0F1A08;
+            --bg-alt: #162210;
+            --text: #F0EBE0;
+            --text-light: #B8B0A0;
+            --accent: #E5A320;
+            --accent-hover: #F5B840;
+            --accent-glow: rgba(229, 163, 32, 0.12);
+            --card-bg: #1C2C12;
+            --border: rgba(240, 235, 224, 0.06);
+            --nav-bg: rgba(15, 26, 8, 0.92);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.25);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.35);
+            --green-deep: #E5A320;
+            --green-mid: #3D6B22;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            transition: background-color 0.5s, color 0.5s;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1,h2,h3,h4,h5,h6,.logo-text { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.9rem 6%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.4s;
+        }
+        nav.scrolled { box-shadow: var(--shadow-md); }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; font-weight: 700; }
+        .logo-icon { font-size: 1.5rem; }
+        .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+        .theme-btn {
+            background: none; border: 1.5px solid var(--border); color: var(--text);
+            width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; transition: all 0.3s;
+        }
+        .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .lang-sw {
+            display: flex; background: var(--bg-alt);
+            border-radius: 2rem; padding: 3px; gap: 2px;
+        }
+        .lang-btn {
+            background: transparent; color: var(--text-light); border: none;
+            padding: 6px 14px; border-radius: 2rem; font-size: 0.8rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .lang-btn.active { background: var(--green-deep); color: #fff; }
+        [data-theme="dark"] .lang-btn.active { background: var(--accent); color: #0F1A08; }
+
+        /* ===== LAYOUT ===== */
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+        section { padding: 5rem 0; }
+        .section-label {
+            text-align: center; text-transform: uppercase; letter-spacing: 0.15em;
+            font-size: 0.75rem; font-weight: 700; color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            text-align: center; font-size: 2.4rem; font-weight: 700;
+            margin-bottom: 1rem; line-height: 1.2;
+        }
+        .section-sub {
+            text-align: center; color: var(--text-light); font-size: 1.05rem;
+            max-width: 550px; margin: 0 auto 3rem;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding-top: 80px; position: relative;
+            background: linear-gradient(160deg, var(--bg) 0%, var(--bg-alt) 50%, var(--bg) 100%);
+        }
+        .hero::after {
+            content: '🫙'; position: absolute; right: 8%; top: 50%;
+            transform: translateY(-50%); font-size: 14rem; opacity: 0.06;
+            pointer-events: none;
+        }
+        .hero-inner { position: relative; z-index: 1; max-width: 720px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--accent-glow); color: var(--accent);
+            padding: 0.5rem 1.2rem; border-radius: 3rem;
+            font-size: 0.8rem; font-weight: 600; margin-bottom: 1.5rem;
+            border: 1px solid rgba(201,135,10,0.2);
+        }
+        .hero h1 {
+            font-size: 3.8rem; line-height: 1.08; font-weight: 700;
+            margin-bottom: 1.5rem; letter-spacing: -0.02em;
+        }
+        .hero h1 span { color: var(--accent); }
+        .hero-desc {
+            font-size: 1.15rem; color: var(--text-light);
+            max-width: 560px; line-height: 1.8; margin-bottom: 2rem;
+        }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 1.8rem; border-radius: 3rem;
+            font-weight: 600; font-size: 1rem; transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: var(--accent); color: #fff;
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+        [data-theme="dark"] .btn-primary { color: #0F1A08; }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+        .btn-ghost {
+            background: transparent; color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+        .btn-ig {
+            background: linear-gradient(135deg, #833AB4, #E1306C, #F77737);
+            color: #fff; box-shadow: 0 6px 20px rgba(225,48,108,0.2);
+        }
+        .btn-ig:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(225,48,108,0.3); color: #fff; }
+
+        /* ===== STATS ===== */
+        .stats-row {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .stat-card {
+            text-align: center; padding: 2rem 1rem;
+            background: var(--card-bg); border-radius: var(--radius);
+            border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem; font-weight: 700; color: var(--accent);
+        }
+        .stat-text { font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem; }
+
+        /* ===== PRODUCTS ===== */
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .prod-card {
+            background: var(--card-bg); border-radius: var(--radius);
+            border: 1px solid var(--border); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: all 0.4s;
+        }
+        .prod-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .prod-card img { width: 100%; height: 200px; object-fit: cover; }
+        .prod-body { padding: 1.25rem; }
+        .prod-body h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+        .prod-body p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* ===== PRICE TABLE ===== */
+        .price-wrap {
+            background: var(--card-bg); border-radius: var(--radius);
+            border: 1px solid var(--border); overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .price-table { width: 100%; border-collapse: collapse; }
+        .price-table thead { background: var(--green-deep); color: #fff; }
+        [data-theme="dark"] .price-table thead { background: var(--accent); color: #0F1A08; }
+        .price-table th {
+            padding: 1rem 1.25rem; text-align: left; font-size: 0.85rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+        }
+        .price-table td { padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border); }
+        .price-table tbody tr:last-child td { border-bottom: none; }
+        .price-table tbody tr { transition: background 0.2s; }
+        .price-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+        [data-theme="dark"] .price-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+        .price-table tbody tr:hover { background: var(--accent-glow); }
+        .price-table td:first-child { font-weight: 600; }
+        .pv { color: var(--accent); font-weight: 700; white-space: nowrap; }
+        .pd { color: var(--text-light); white-space: nowrap; }
+        .price-footer {
+            padding: 1.25rem; background: var(--bg-alt);
+            font-size: 0.85rem; color: var(--text-light); line-height: 1.8;
+            border-top: 1px solid var(--border);
+        }
+        [data-theme="dark"] .price-footer { background: rgba(255,255,255,0.02); }
+
+        /* ===== WHY US ===== */
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .feat-card {
+            text-align: center; padding: 2.5rem 1.5rem;
+            background: var(--card-bg); border-radius: var(--radius);
+            border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+        .feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .feat-icon {
+            width: 56px; height: 56px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.25rem; font-size: 1.4rem;
+            background: var(--accent-glow); color: var(--accent);
+        }
+        .feat-card h3 { font-size: 1.1rem; margin-bottom: 0.6rem; font-weight: 600; }
+        .feat-card p { font-size: 0.88rem; color: var(--text-light); }
+
+
+        /* ===== INSTAGRAM ===== */
+        .ig-section {
+            background: var(--bg-alt); padding: 4.5rem 0; text-align: center;
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+        }
+        .ig-section h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+        .ig-section p { color: var(--text-light); margin-bottom: 2rem; font-size: 1.05rem; }
+        .ig-handle { display: block; margin-top: 1rem; color: var(--text-light); font-size: 0.85rem; }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            padding: 5rem 0; text-align: center;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+        }
+        .contact-inner { max-width: 600px; margin: 0 auto; }
+        .contact-btns { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.5rem 0; }
+        .contact-addr { color: var(--text-light); font-size: 0.95rem; margin-top: 1.5rem; }
+        .contact-addr a { color: var(--accent); font-weight: 600; }
+        .contact-addr a:hover { text-decoration: underline; }
+        .contact-note { display: block; margin-top: 1rem; color: var(--text-light); font-size: 0.85rem; font-style: italic; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center; padding: 2.5rem 24px;
+            color: var(--text-light); font-size: 0.85rem;
+        }
+        .footer-links { margin-top: 0.75rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-light); transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent); }
+
+        /* ===== FLOATING WA ===== */
+        .float-wa {
+            position: fixed; bottom: 24px; right: 24px; z-index: 999;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #25D366; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.75rem; box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+            transition: all 0.3s;
+        }
+        .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37,211,102,0.5); color: #fff; }
+
+        /* ===== FADE IN ===== */
+        .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .hero::after { font-size: 10rem; right: 4%; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0.75rem 5%; }
+            .logo { font-size: 1.15rem; }
+            .lang-btn { padding: 5px 10px; font-size: 0.72rem; }
+            .theme-btn { width: 34px; height: 34px; font-size: 0.9rem; }
+
+            section { padding: 3.5rem 0; }
+            .section-title { font-size: 1.85rem; }
+            .section-sub { font-size: 0.95rem; margin-bottom: 2rem; }
+
+            .hero { min-height: auto; padding: 7rem 0 4rem; }
+            .hero::after { display: none; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero-desc { font-size: 1rem; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { justify-content: center; }
+
+            .stats-row { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+            .stat-card { padding: 1.25rem 0.5rem; }
+            .stat-num { font-size: 1.6rem; }
+            .stat-text { font-size: 0.75rem; }
+
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .prod-card img { height: 150px; }
+            .prod-body { padding: 1rem; }
+            .prod-body h3 { font-size: 1rem; }
+            .prod-body p { font-size: 0.8rem; }
+
+            .features-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .feat-card { padding: 1.5rem 1rem; }
+            .feat-icon { width: 48px; height: 48px; font-size: 1.2rem; }
+
+            .price-table th, .price-table td { padding: 0.75rem 1rem; font-size: 0.85rem; }
+
+            .ig-section h2 { font-size: 1.6rem; }
+
+            .contact-btns { flex-direction: column; align-items: center; }
+        }
+
+        @media (max-width: 420px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-badge { font-size: 0.72rem; padding: 0.4rem 1rem; }
+            .section-title { font-size: 1.6rem; }
+            .stats-row { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+            .stat-card { padding: 1rem 0.25rem; border-radius: 0.75rem; }
+            .stat-num { font-size: 1.4rem; }
+
+            .products-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .prod-card img { height: 130px; }
+            .prod-body { padding: 0.75rem; }
+            .prod-body h3 { font-size: 0.9rem; }
+
+            .features-grid { grid-template-columns: 1fr; }
+
+            .float-wa { width: 50px; height: 50px; font-size: 1.5rem; bottom: 16px; right: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">🫙</span>
+            <span class="logo-text">Banki Atabek</span>
+        </a>
+        <div class="nav-right">
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <div class="lang-sw">
+                <button class="lang-btn active" data-lang="ru" onclick="switchLanguage('ru')">RU</button>
+                <button class="lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
+                <button class="lang-btn" data-lang="uz" onclick="switchLanguage('uz')">UZ</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-inner fade-in">
+                <div class="hero-badge">
+                    <i class="fas fa-leaf"></i>
+                    <span data-i18n="heroBadge">100% натуральное · без консервантов</span>
+                </div>
+                <h1 data-i18n="heroTitle">Натуральные заготовки <span>с душой</span></h1>
+                <p class="hero-desc" data-i18n="heroDesc">Мы тщательно отбираем фермерские овощи и фрукты, чтобы создавать соленья, варенья и компоты по старинным семейным рецептам. Никаких консервантов — только вкус, знакомый с детства.</p>
+                <div class="hero-actions">
+                    <a href="https://wa.me/77023432444" class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> <span data-i18n="ctaBtn">Написать в WhatsApp</span>
+                    </a>
+                    <a href="https://www.instagram.com/banki_atabek?igsh=MTAxbDZrOG5hODIwMQ==" class="btn btn-ghost" target="_blank">
+                        <i class="fab fa-instagram"></i> <span>@banki_atabek</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Stats -->
+    <section id="about">
+        <div class="container">
+            <p class="section-label fade-in" data-i18n="aboutLabel">О нас</p>
+            <h2 class="section-title fade-in" data-i18n="aboutTitle">Атабек — мастер домашних заготовок</h2>
+            <p class="section-sub fade-in" data-i18n="aboutText">Более 10 лет мы создаём идеальные домашние заготовки из свежих фермерских продуктов Шымкента и окрестностей. Каждый рецепт — дань традициям и уважение к натуральным ингредиентам.</p>
+            <div class="stats-row fade-in">
+                <div class="stat-card">
+                    <div class="stat-num" data-i18n="statYears">10+</div>
+                    <div class="stat-text" data-i18n="statYearsText">лет опыта</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" data-i18n="statClients">500+</div>
+                    <div class="stat-text" data-i18n="statClientsText">довольных клиентов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" data-i18n="statNatural">100%</div>
+                    <div class="stat-text" data-i18n="statNaturalText">натуральное</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+        <div class="container">
+            <p class="section-label fade-in" data-i18n="prodLabel">Ассортимент</p>
+            <h2 class="section-title fade-in" data-i18n="productsTitle">Наши продукты</h2>
+            <p class="section-sub fade-in" data-i18n="prodSub">Соленья, варенья, компоты и многое другое — всё по домашним рецептам</p>
+            <div class="products-grid">
+                <div class="prod-card fade-in">
+                    <img src="./images/pickles_1782390018442.png" alt="Pickled Cucumbers">
+                    <div class="prod-body">
+                        <h3 data-i18n="prod1">Маринованные огурцы 🥒</h3>
+                        <p data-i18n="prod1Desc">Хрустящие, с чесночком и укропом</p>
+                    </div>
+                </div>
+                <div class="prod-card fade-in">
+                    <img src="./images/apricot_jam_1782390030184.png" alt="Apricot Jam">
+                    <div class="prod-body">
+                        <h3 data-i18n="prod2">Абрикосовое варенье 🍑</h3>
+                        <p data-i18n="prod2Desc">Сладкое, янтарное, из отборных абрикосов</p>
+                    </div>
+                </div>
+                <div class="prod-card fade-in">
+                    <img src="./images/pepper_lecho_1782390039243.png" alt="Lecho">
+                    <div class="prod-body">
+                        <h3 data-i18n="prod3">Лечо из перца 🫑</h3>
+                        <p data-i18n="prod3Desc">Сочный перец в густом томатном соусе</p>
+                    </div>
+                </div>
+                <div class="prod-card fade-in">
+                    <img src="./images/salted_tomatoes_1782390048685.png" alt="Salted Tomatoes">
+                    <div class="prod-body">
+                        <h3 data-i18n="prod4">Соленые помидоры 🍅</h3>
+                        <p data-i18n="prod4Desc">Пряные и ароматные, по старинному рецепту</p>
+                    </div>
+                </div>
+                <div class="prod-card fade-in">
+                    <img src="./images/cherry_compote_1782390059099.png" alt="Cherry Compote">
+                    <div class="prod-body">
+                        <h3 data-i18n="prod5">Вишневый компот 🍒</h3>
+                        <p data-i18n="prod5Desc">Насыщенный вкус лета в каждой банке</p>
+                    </div>
+                </div>
+                <div class="prod-card fade-in">
+                    <img src="./images/adjika_1782390070704.png" alt="Adjika">
+                    <div class="prod-body">
+                        <h3 data-i18n="prod6">Домашняя аджика 🌶️</h3>
+                        <p data-i18n="prod6Desc">Острая и пикантная, идеальна к мясу</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price List -->
+    <section id="prices" style="background:var(--bg-alt);">
+        <div class="container">
+            <p class="section-label fade-in" data-i18n="priceLabel">Цены</p>
+            <h2 class="section-title fade-in" data-i18n="priceTitle">Прайс-лист варенья</h2>
+            <p class="section-sub fade-in" data-i18n="priceSub">Актуальные цены на домашние варенья и мёд</p>
+            <div class="price-wrap fade-in">
+                <table class="price-table">
+                    <thead><tr>
+                        <th data-i18n="priceColName">Продукт</th>
+                        <th data-i18n="priceCol1L">1 л (0.95)</th>
+                        <th data-i18n="priceCol05L">0.5 л</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr><td>🍈 <span data-i18n="prAyva">Айва</span></td><td class="pv">2 500 ₸</td><td class="pv">1 500 ₸</td></tr>
+                        <tr><td>🍋 <span data-i18n="prLimonImbir">Лимон с имбирём</span></td><td class="pv">2 500 ₸</td><td class="pv">1 500 ₸</td></tr>
+                        <tr><td>🍓 <span data-i18n="prKlubnika">Клубника</span></td><td class="pv">2 500 ₸</td><td class="pv">1 500 ₸</td></tr>
+                        <tr><td>🥝 <span data-i18n="prKivi">Киви</span></td><td class="pd">—</td><td class="pv">1 800 ₸</td></tr>
+                        <tr><td>🍏 <span data-i18n="prYablOrekh">Яблоко с орехом</span></td><td class="pv">2 000 ₸</td><td class="pv">1 500 ₸</td></tr>
+                        <tr><td>🍋 <span data-i18n="prLimon">Лимон</span></td><td class="pd">—</td><td class="pv">1 500 ₸</td></tr>
+                        <tr><td>🍎 <span data-i18n="prPovidlo">Яблочное повидло</span></td><td class="pv">1 500 ₸</td><td class="pv">1 000 ₸</td></tr>
+                        <tr><td>🍈 <span data-i18n="prDynya">Дыня с лимоном</span></td><td class="pd">—</td><td class="pv">1 000 ₸</td></tr>
+                        <tr><td>🍒 <span data-i18n="prVishnya">Вишня</span></td><td class="pv">2 000 ₸</td><td class="pd">—</td></tr>
+                        <tr><td>🫐 <span data-i18n="prMalina">Малина</span></td><td class="pv">2 800 ₸</td><td class="pv">1 500 ₸</td></tr>
+                        <tr><td>🫐 <span data-i18n="prEzhevika">Ежевика</span></td><td class="pv">2 800 ₸</td><td class="pv">1 500 ₸</td></tr>
+                        <tr><td>🍑 <span data-i18n="prAbrikos">Абрикос</span></td><td class="pv">2 500 ₸</td><td class="pd">—</td></tr>
+                        <tr><td>💪 <span data-i18n="prAmosov">Паста Амосова</span></td><td class="pd">—</td><td class="pv">5 000 ₸</td></tr>
+                        <tr><td>🍯 <span data-i18n="prMed">Мёд натуральный 100%</span></td><td colspan="2" style="text-align:center" class="pv" data-i18n="prMedPrice">1 кг — 3 000 ₸</td></tr>
+                    </tbody>
+                </table>
+                <div class="price-footer" data-i18n="priceNote">📌 Указанная цена действует при условии возврата 1-литровой банки.<br>⚠️ В случае невозврата банки — дополнительно 100 ₸.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="why-us">
+        <div class="container">
+            <p class="section-label fade-in" data-i18n="whyLabel">Преимущества</p>
+            <h2 class="section-title fade-in" data-i18n="whyUsTitle">Почему выбирают нас</h2>
+            <div class="features-grid" style="margin-top:2rem;">
+                <div class="feat-card fade-in">
+                    <div class="feat-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 data-i18n="why1">Только натуральное</h3>
+                    <p data-i18n="why1Desc">Никаких консервантов и химии — только природные ингредиенты</p>
+                </div>
+                <div class="feat-card fade-in">
+                    <div class="feat-icon"><i class="fas fa-book-open"></i></div>
+                    <h3 data-i18n="why2">Традиционные рецепты</h3>
+                    <p data-i18n="why2Desc">Готовим так, как готовили наши бабушки</p>
+                </div>
+                <div class="feat-card fade-in">
+                    <div class="feat-icon"><i class="fas fa-hands-holding"></i></div>
+                    <h3 data-i18n="why3">Ручная работа</h3>
+                    <p data-i18n="why3Desc">Каждая банка проходит через заботливые руки</p>
+                </div>
+                <div class="feat-card fade-in">
+                    <div class="feat-icon"><i class="fas fa-seedling"></i></div>
+                    <h3 data-i18n="why4">Эко-продукты</h3>
+                    <p data-i18n="why4Desc">Овощи и фрукты с проверенных фермерских хозяйств</p>
+                </div>
+                <div class="feat-card fade-in">
+                    <div class="feat-icon"><i class="fas fa-heart"></i></div>
+                    <h3 data-i18n="why5">С любовью</h3>
+                    <p data-i18n="why5Desc">Мы вкладываем душу в наше дело</p>
+                </div>
+                <div class="feat-card fade-in">
+                    <div class="feat-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3 data-i18n="why6">Быстрая доставка</h3>
+                    <p data-i18n="why6Desc">Доставим свежие заготовки прямо к вам домой</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram -->
+    <section class="ig-section fade-in" id="instagram">
+        <div class="container">
+            <h2 data-i18n="igTitle">📸 Больше в нашем Instagram</h2>
+            <p data-i18n="igDesc">Рецепты, процесс приготовления, новинки и акции — подписывайтесь!</p>
+            <a href="https://www.instagram.com/banki_atabek?igsh=MTAxbDZrOG5hODIwMQ==" class="btn btn-ig" target="_blank">
+                <i class="fab fa-instagram"></i> <span data-i18n="igBtn">Подписаться</span>
+            </a>
+            <span class="ig-handle">@banki_atabek</span>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section fade-in" id="contact">
+        <div class="contact-inner">
+            <p class="section-label" data-i18n="contactLabel">Свяжитесь с нами</p>
+            <h2 class="section-title" data-i18n="contactTitle">Остались вопросы?</h2>
+            <div class="contact-btns">
+                <a href="https://wa.me/77023432444" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> <span data-i18n="contactCTA">Связаться с Атабеком</span>
+                </a>
+                <a href="https://www.instagram.com/banki_atabek?igsh=MTAxbDZrOG5hODIwMQ==" class="btn btn-ig" target="_blank">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://2gis.kz/shymkent/geo/70000001089889992" class="btn btn-ghost" target="_blank">
+                    <i class="fas fa-map-location-dot"></i> <span data-i18n="contactMap">Мы на 2ГИС</span>
+                </a>
+            </div>
+            <div class="contact-addr" data-i18n="contactAddr">📍 г. Шымкент · <a href="https://2gis.kz/shymkent/geo/70000001089889992" target="_blank">Открыть на карте</a></div>
+            <span class="contact-note" data-i18n="footerNote">Атабек ответит лично</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Banki Atabek. <span data-i18n="footerRights">Все права защищены.</span></p>
+        <div class="footer-links">
+            <a href="https://www.instagram.com/banki_atabek?igsh=MTAxbDZrOG5hODIwMQ==" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://wa.me/77023432444" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="https://2gis.kz/shymkent/geo/70000001089889992" target="_blank"><i class="fas fa-map-pin"></i> 2GIS</a>
+        </div>
+    </footer>
+
+    <!-- Float WA -->
+    <a href="https://wa.me/77023432444" class="float-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+    const T = {
+        ru: {
+            headTitle:"Banki Atabek — Натуральные заготовки",
+            heroBadge:"100% натуральное · без консервантов",
+            heroTitle:"Натуральные заготовки <span>с душой</span>",
+            heroDesc:"Мы тщательно отбираем фермерские овощи и фрукты, чтобы создавать соленья, варенья и компоты по старинным семейным рецептам. Никаких консервантов — только вкус, знакомый с детства.",
+            ctaBtn:"Написать в WhatsApp",
+            aboutLabel:"О нас", aboutTitle:"Атабек — мастер домашних заготовок",
+            aboutText:"Более 10 лет мы создаём идеальные домашние заготовки из свежих фермерских продуктов Шымкента и окрестностей. Каждый рецепт — дань традициям и уважение к натуральным ингредиентам.",
+            statYears:"10+",statYearsText:"лет опыта",statClients:"500+",statClientsText:"довольных клиентов",statNatural:"100%",statNaturalText:"натуральное",
+            prodLabel:"Ассортимент",productsTitle:"Наши продукты",prodSub:"Соленья, варенья, компоты и многое другое — всё по домашним рецептам",
+            prod1:"Маринованные огурцы 🥒",prod1Desc:"Хрустящие, с чесночком и укропом",
+            prod2:"Абрикосовое варенье 🍑",prod2Desc:"Сладкое, янтарное, из отборных абрикосов",
+            prod3:"Лечо из перца 🫑",prod3Desc:"Сочный перец в густом томатном соусе",
+            prod4:"Соленые помидоры 🍅",prod4Desc:"Пряные и ароматные, по старинному рецепту",
+            prod5:"Вишневый компот 🍒",prod5Desc:"Насыщенный вкус лета в каждой банке",
+            prod6:"Домашняя аджика 🌶️",prod6Desc:"Острая и пикантная, идеальна к мясу",
+            priceLabel:"Цены",priceTitle:"Прайс-лист варенья",priceSub:"Актуальные цены на домашние варенья и мёд",
+            priceColName:"Продукт",priceCol1L:"1 л (0.95)",priceCol05L:"0.5 л",
+            prAyva:"Айва",prLimonImbir:"Лимон с имбирём",prKlubnika:"Клубника",prKivi:"Киви",
+            prYablOrekh:"Яблоко с орехом",prLimon:"Лимон",prPovidlo:"Яблочное повидло",
+            prDynya:"Дыня с лимоном",prVishnya:"Вишня",prMalina:"Малина",prEzhevika:"Ежевика",
+            prAbrikos:"Абрикос",prAmosov:"Паста Амосова",prMed:"Мёд натуральный 100%",
+            prMedPrice:"1 кг — 3 000 ₸",
+            priceNote:"📌 Указанная цена действует при условии возврата 1-литровой банки.<br>⚠️ В случае невозврата банки — дополнительно 100 ₸.",
+            whyLabel:"Преимущества",whyUsTitle:"Почему выбирают нас",
+            why1:"Только натуральное",why1Desc:"Никаких консервантов и химии — только природные ингредиенты",
+            why2:"Традиционные рецепты",why2Desc:"Готовим так, как готовили наши бабушки",
+            why3:"Ручная работа",why3Desc:"Каждая банка проходит через заботливые руки",
+            why4:"Эко-продукты",why4Desc:"Овощи и фрукты с проверенных фермерских хозяйств",
+            why5:"С любовью",why5Desc:"Мы вкладываем душу в наше дело",
+            why6:"Быстрая доставка",why6Desc:"Доставим свежие заготовки прямо к вам домой",
+            igTitle:"📸 Больше в нашем Instagram",igDesc:"Рецепты, процесс приготовления, новинки и акции — подписывайтесь!",igBtn:"Подписаться",
+            contactLabel:"Свяжитесь с нами",contactTitle:"Остались вопросы?",contactCTA:"Связаться с Атабеком",contactMap:"Мы на 2ГИС",
+            contactAddr:'📍 г. Шымкент · <a href="https://2gis.kz/shymkent/geo/70000001089889992" target="_blank">Открыть на карте</a>',
+            footerNote:"Атабек ответит лично",footerRights:"Все права защищены."
+        },
+        en: {
+            headTitle:"Banki Atabek — Handcrafted Preserves",
+            heroBadge:"100% natural · no preservatives",
+            heroTitle:"Handcrafted Preserves <span>with Heart</span>",
+            heroDesc:"We carefully select farm-fresh vegetables and fruits to create pickles, jams, and compotes using old family recipes. No preservatives — just the authentic taste of home.",
+            ctaBtn:"Message on WhatsApp",
+            aboutLabel:"About Us",aboutTitle:"Atabek — master of homemade preserves",
+            aboutText:"For over 10 years we've been creating perfect homemade preserves from fresh farm products of Shymkent. Every recipe is a tribute to tradition and respect for natural ingredients.",
+            statYears:"10+",statYearsText:"years",statClients:"500+",statClientsText:"happy clients",statNatural:"100%",statNaturalText:"natural",
+            prodLabel:"Assortment",productsTitle:"Our Products",prodSub:"Pickles, jams, compotes and more — all made with home recipes",
+            prod1:"Pickled Cucumbers 🥒",prod1Desc:"Crunchy, with garlic and dill",
+            prod2:"Apricot Jam 🍑",prod2Desc:"Sweet, amber-colored, from selected apricots",
+            prod3:"Bell Pepper Lecho 🫑",prod3Desc:"Juicy peppers in thick tomato sauce",
+            prod4:"Salted Tomatoes 🍅",prod4Desc:"Spicy and aromatic, old recipe",
+            prod5:"Cherry Compote 🍒",prod5Desc:"Rich taste of summer in every jar",
+            prod6:"Homemade Adjika 🌶️",prod6Desc:"Spicy and savory, perfect for meat",
+            priceLabel:"Prices",priceTitle:"Jam Price List",priceSub:"Current prices for homemade jams and honey",
+            priceColName:"Product",priceCol1L:"1 L (0.95)",priceCol05L:"0.5 L",
+            prAyva:"Quince",prLimonImbir:"Lemon & Ginger",prKlubnika:"Strawberry",prKivi:"Kiwi",
+            prYablOrekh:"Apple & Walnut",prLimon:"Lemon",prPovidlo:"Apple Butter",
+            prDynya:"Melon & Lemon",prVishnya:"Cherry",prMalina:"Raspberry",prEzhevika:"Blackberry",
+            prAbrikos:"Apricot",prAmosov:"Amosov Paste",prMed:"Natural Honey 100%",
+            prMedPrice:"1 kg — 3,000 ₸",
+            priceNote:"📌 Price valid when returning the 1-liter jar.<br>⚠️ If jar not returned — additional 100 ₸.",
+            whyLabel:"Advantages",whyUsTitle:"Why Choose Us",
+            why1:"Only Natural",why1Desc:"No preservatives or chemicals, only natural ingredients",
+            why2:"Traditional Recipes",why2Desc:"We cook just like our grandmothers did",
+            why3:"Handcrafted",why3Desc:"Every jar is handled with care",
+            why4:"Eco Products",why4Desc:"Vegetables and fruits from trusted local farms",
+            why5:"Made with Love",why5Desc:"We put our heart into our craft",
+            why6:"Fast Delivery",why6Desc:"We deliver fresh preserves right to your door",
+            igTitle:"📸 More on our Instagram",igDesc:"Recipes, behind the scenes, new products and sales — follow us!",igBtn:"Follow",
+            contactLabel:"Get in touch",contactTitle:"Have questions?",contactCTA:"Contact Atabek",contactMap:"Find us on 2GIS",
+            contactAddr:'📍 Shymkent · <a href="https://2gis.kz/shymkent/geo/70000001089889992" target="_blank">Open on map</a>',
+            footerNote:"Atabek will reply personally",footerRights:"All rights reserved."
+        },
+        uz: {
+            headTitle:"Banki Atabek — Tabiiy mahsulotlar",
+            heroBadge:"100% tabiiy · konservantsiz",
+            heroTitle:"Yurakdan tayyorlangan <span>tabiiy mahsulotlar</span>",
+            heroDesc:"Biz qadimiy oilaviy retseptlar bo'yicha tuzlamalar, murabbo va kompotlar tayyorlash uchun fermerlardan eng sarhil sabzavot va mevalarni tanlaymiz. Hech qanday konservant — faqat uy ta'mi.",
+            ctaBtn:"WhatsApp'da yozish",
+            aboutLabel:"Biz haqimizda",aboutTitle:"Atabek — uy konservalarining ustasi",
+            aboutText:"10 yildan ortiq vaqt davomida biz Shimkentning yangi fermer mahsulotlaridan mukammal uy konservalarini yaratamiz. Har bir retsept — an'analarga hurmat.",
+            statYears:"10+",statYearsText:"yillik tajriba",statClients:"500+",statClientsText:"mamnun mijozlar",statNatural:"100%",statNaturalText:"tabiiy",
+            prodLabel:"Assortiment",productsTitle:"Mahsulotlarimiz",prodSub:"Tuzlamalar, murabbo, kompotlar va boshqalar — barchasi uy retseptlari bo'yicha",
+            prod1:"Tuzlangan bodring 🥒",prod1Desc:"Qirtillaydigan, sarimsoq va ukrop bilan",
+            prod2:"O'rik murabbo 🍑",prod2Desc:"Shirin, tanlangan o'riklardan",
+            prod3:"Qalampir lecho 🫑",prod3Desc:"Quyuq tomat sousidagi sersuv qalampir",
+            prod4:"Tuzlangan pomidor 🍅",prod4Desc:"Eski retsept bo'yicha xushbo'y",
+            prod5:"Gilos kompoti 🍒",prod5Desc:"Har bir bankada yozning boy ta'mi",
+            prod6:"Uy adjikasi 🌶️",prod6Desc:"Achchiq va xushbo'y, go'sht uchun mukammal",
+            priceLabel:"Narxlar",priceTitle:"Murabbo narxlari",priceSub:"Uy murabbosi va asal uchun joriy narxlar",
+            priceColName:"Mahsulot",priceCol1L:"1 l (0.95)",priceCol05L:"0.5 l",
+            prAyva:"Behi",prLimonImbir:"Limon va zanjabil",prKlubnika:"Qulupnay",prKivi:"Kivi",
+            prYablOrekh:"Olma va yong'oq",prLimon:"Limon",prPovidlo:"Olma povidlosi",
+            prDynya:"Qovun va limon",prVishnya:"Olcha",prMalina:"Malina",prEzhevika:"Ko'k tut",
+            prAbrikos:"O'rik",prAmosov:"Amosov pastasi",prMed:"Tabiiy asal 100%",
+            prMedPrice:"1 kg — 3 000 ₸",
+            priceNote:"📌 Ko'rsatilgan narx bankani qaytarish sharti bilan.<br>⚠️ Banka qaytarilmasa — qo'shimcha 100 ₸.",
+            whyLabel:"Afzalliklar",whyUsTitle:"Nima uchun biz?",
+            why1:"Faqat tabiiy",why1Desc:"Hech qanday konservant — faqat tabiiy masalliqlar",
+            why2:"An'anaviy retseptlar",why2Desc:"Buvilarimiz pishirgandek pishiramiz",
+            why3:"Qo'l mehnati",why3Desc:"Har bir banka mehr bilan tayyorlanadi",
+            why4:"Eko mahsulotlar",why4Desc:"Ishonchli xo'jaliklardan sabzavot va mevalar",
+            why5:"Mehr bilan",why5Desc:"Ishimizga butun qalbimizni beramiz",
+            why6:"Tez yetkazish",why6Desc:"Yangi tayyorgarliklarni uyingizgacha yetkazamiz",
+            igTitle:"📸 Instagramda ko'proq",igDesc:"Retseptlar, yangiliklar va aksiyalar — obuna bo'ling!",igBtn:"Obuna bo'lish",
+            contactLabel:"Bog'lanish",contactTitle:"Savollar bormi?",contactCTA:"Atabek bilan bog'lanish",contactMap:"2GIS da topish",
+            contactAddr:'📍 Shimkent · <a href="https://2gis.kz/shymkent/geo/70000001089889992" target="_blank">Xaritada ochish</a>',
+            footerNote:"Atabek shaxsan javob beradi",footerRights:"Barcha huquqlar himoyalangan."
+        }
+    };
+
+    const htmlKeys = new Set(['heroTitle','contactAddr','priceNote']);
+
+    function switchLanguage(lang) {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        const t = T[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const k = el.getAttribute('data-i18n');
+            if (t[k]) { htmlKeys.has(k) || k === 'contactAddr' || k === 'priceNote' ? el.innerHTML = t[k] : el.textContent = t[k]; }
+        });
+        document.documentElement.lang = lang;
+        localStorage.setItem('atabek_lang', lang);
+    }
+    switchLanguage(localStorage.getItem('atabek_lang') || 'ru');
+
+    // Theme
+    const html = document.documentElement, icon = document.getElementById('themeIcon');
+    function setTheme(t) {
+        html.dataset.theme = t;
+        icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        localStorage.setItem('atabek_theme', t);
+    }
+    setTheme(localStorage.getItem('atabek_theme') || 'light');
+    document.getElementById('themeToggle').onclick = () => setTheme(html.dataset.theme === 'light' ? 'dark' : 'light');
+
+    // Scroll nav shadow
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+
+    // Fade in
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>
